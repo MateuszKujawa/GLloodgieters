@@ -1,0 +1,232 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "./Navbar.astro";
+import Footer from "./Footer.astro";
+import { useTranslations, getLangPath, defaultLang, type Lang } from "../i18n/utils";
+import { servicePages } from "../i18n/servicePages";
+import { SITE } from "../data/site";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+const pages = servicePages[lang];
+const page = pages.find((p) => p.slug === slug);
+
+const SERVICE_IMAGES: Record<string, string[]> = {
+  drainage: [
+    "/images/services/kanalizacja/kanalizacja-1.jpg",
+    "/images/services/kanalizacja/kanalizacja-2.jpg",
+  ],
+  "water-heating": [
+    "/images/services/przylacza_wody/pwody-1.jpg",
+    "/images/services/przylacza_wody/pwody-2.jpg",
+  ],
+  "underfloor-heating": [
+    "/images/services/ogrzewanie_podlogowe/opodlogowe-1.jpg",
+    "/images/services/ogrzewanie_podlogowe/opodłogowe-3.jpg",
+  ],
+  "heat-systems": [
+    "/images/services/pompy_ciepla/pciepła-1.jpg",
+    "/images/services/pompy_ciepla/pciepła-2.jpg",
+  ],
+  "heat-recovery": [
+    "/images/services/rekuperatory/rekupatory-1.jpg",
+  ],
+  bathrooms: [
+    "/images/services/lazienki/lazienki-1.jpg",
+    "/images/services/lazienki/lazienki-2.jpg",
+    "/images/services/lazienki/lazienki-3.jpg",
+    "/images/services/lazienki/lazienki-4.jpg",
+    "/images/services/lazienki/lazienki-5.jpg",
+    "/images/services/lazienki/lazienki-6.jpg",
+  ],
+  plastering: [
+    "/images/services/szpachlowanie_malowanie/szpachlowanie-1.jpg",
+    "/images/services/szpachlowanie_malowanie/szpachlowanie-2.jpg",
+  ],
+};
+
+const images = SERVICE_IMAGES[slug] ?? [];
+---
+
+<Layout title={page ? `${page.title} – GLloodgieters` : t("meta.title")}>
+  <Navbar />
+
+  {
+    page ? (
+      <main>
+        <!-- Page hero -->
+        <section class="border-b border-slate-100 bg-amber-50 py-12 sm:py-16">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <a
+              href={`${getLangPath(lang)}#services`}
+              class="inline-flex items-center gap-1 text-sm font-semibold text-amber-600 transition-colors hover:text-amber-500"
+            >
+              <span class="material-symbols-outlined text-base" aria-hidden="true">
+                arrow_back
+              </span>
+              {t("servicePage.back")}
+            </a>
+
+            <div class="mt-6 flex items-start gap-5">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-amber-400 to-amber-500 text-slate-950 shadow-lg shadow-amber-200">
+                <span class="material-symbols-outlined text-3xl" aria-hidden="true">
+                  {page.icon}
+                </span>
+              </div>
+              <div>
+                <h1 class="text-2xl font-extrabold text-slate-900 sm:text-3xl lg:text-4xl">
+                  {page.title}
+                </h1>
+                <p class="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                  {page.intro}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Photo gallery -->
+        <section class="bg-white py-10">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+
+            {/* No photos yet → placeholder */}
+            {images.length === 0 && (
+              <div class="flex aspect-video max-h-80 items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50">
+                <div class="text-center">
+                  <span class="material-symbols-outlined text-6xl text-slate-300" aria-hidden="true">photo_camera</span>
+                  <p class="mt-3 text-sm font-semibold text-slate-400">{t("servicePage.photoSoon")}</p>
+                </div>
+              </div>
+            )}
+
+            {/* 1 photo → constrained width, centered */}
+            {images.length === 1 && (
+              <div class="mx-auto max-w-lg overflow-hidden rounded-3xl">
+                <div class="aspect-4/3 overflow-hidden">
+                  <img
+                    src={images[0]}
+                    alt={page.title}
+                    class="h-full w-full object-cover"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* 2 photos → side by side */}
+            {images.length === 2 && (
+              <div class="grid grid-cols-2 gap-3">
+                {images.map((src, i) => (
+                  <div class="aspect-4/3 overflow-hidden rounded-2xl">
+                    <img
+                      src={src}
+                      alt={page.title}
+                      class="h-full w-full object-cover"
+                      loading={i === 0 ? "eager" : "lazy"}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* 3+ photos → hero + grid */}
+            {images.length >= 3 && (
+              <div class="space-y-3">
+                <div class="aspect-4/3 overflow-hidden rounded-3xl">
+                  <img
+                    src={images[0]}
+                    alt={page.title}
+                    class="h-full w-full object-cover"
+                    loading="eager"
+                  />
+                </div>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {images.slice(1).map((src) => (
+                    <div class="aspect-square overflow-hidden rounded-2xl">
+                      <img
+                        src={src}
+                        alt={page.title}
+                        class="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+          </div>
+        </section>
+
+        <!-- Scope of work -->
+        <section class="bg-white py-10">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h2 class="text-xl font-extrabold text-slate-900 sm:text-2xl">
+              {t("servicePage.scope")}
+            </h2>
+            <ul class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {page.bullets.map((bullet) => (
+                <li class="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3">
+                  <span
+                    class="material-symbols-outlined mt-0.5 shrink-0 text-xl text-amber-500"
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  <span class="text-sm font-medium text-slate-700">{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="bg-amber-50 py-14 sm:py-16">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-linear-to-br from-amber-400 to-amber-500 p-8 text-center shadow-xl shadow-amber-200 sm:p-12">
+              <h2 class="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                {t("servicePage.contactCta")}
+              </h2>
+              <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <a
+                  href={`tel:${SITE.phone1Href}`}
+                  class="flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800"
+                >
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+                  {SITE.phone1Display}
+                </a>
+                <a
+                  href={`tel:${SITE.phone2Href}`}
+                  class="flex items-center gap-2 rounded-full bg-white/30 px-6 py-3 text-sm font-bold text-slate-950 backdrop-blur-sm transition-colors hover:bg-white/50"
+                >
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+                  {SITE.phone2Display}
+                </a>
+                <a
+                  href={`https://wa.me/${SITE.phone1Whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2 rounded-full bg-white/30 px-6 py-3 text-sm font-bold text-slate-950 backdrop-blur-sm transition-colors hover:bg-white/50"
+                >
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">chat</span>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    ) : (
+      <main class="flex min-h-96 items-center justify-center">
+        <p class="text-slate-500">Service page not found.</p>
+      </main>
+    )
+  }
+
+  <Footer />
+</Layout>

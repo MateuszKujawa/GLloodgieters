@@ -1,0 +1,94 @@
+---
+import "../styles/global.css";
+import { useTranslations, defaultLang, type Lang } from "../i18n/utils";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+
+const { title = t("meta.title"), description = t("meta.description") } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <title>{title}</title>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Cookie-based locale redirect — preserves the current sub-path.
+      (function () {
+        var KNOWN = ["en", "nl", "pl"];
+        var DEFAULT = "en";
+        var rawPath = window.location.pathname;
+        var segs = rawPath.split("/");
+        var first = segs[1] || "";
+        var currentLang = KNOWN.indexOf(first) !== -1 ? first : DEFAULT;
+
+        var subPath = currentLang !== DEFAULT
+          ? rawPath.slice(("/" + currentLang).length) || "/"
+          : rawPath;
+        if (!subPath.startsWith("/")) subPath = "/" + subPath;
+
+        var cookieMatch = document.cookie.match(/(?:^|;\s*)lang=([^;]+)/);
+        var savedLang = cookieMatch ? decodeURIComponent(cookieMatch[1]) : null;
+
+        if (savedLang && KNOWN.indexOf(savedLang) !== -1 && savedLang !== currentLang) {
+          var prefix = savedLang === DEFAULT ? "" : "/" + savedLang;
+          var target = (prefix + subPath) || "/";
+          window.location.replace(target);
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-slate-900 antialiased">
+    <slot />
+    <script>
+      // Restore scroll after language switch — temporarily disable smooth scroll to avoid
+      // an animated scroll jump instead of an instant position restore.
+      const savedScrollY = sessionStorage.getItem("scrollY");
+      if (savedScrollY !== null) {
+        sessionStorage.removeItem("scrollY");
+        document.documentElement.style.scrollBehavior = "auto";
+        window.scrollTo(0, Number(savedScrollY));
+        requestAnimationFrame(() => {
+          document.documentElement.style.scrollBehavior = "";
+        });
+      }
+
+      // Scroll-reveal: observe [data-reveal] elements and add .revealed when visible.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
+          if (!reveals.length) return;
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("revealed");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+          );
+          reveals.forEach((el) => observer.observe(el));
+        });
+      });
+    </script>
+  </body>
+</html>

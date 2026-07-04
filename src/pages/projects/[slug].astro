@@ -1,0 +1,12 @@
+---
+import ProjectPageContent from "../../components/ProjectPageContent.astro";
+import { PROJECT_SLUGS } from "../../i18n/projects";
+
+export function getStaticPaths() {
+  return PROJECT_SLUGS.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<ProjectPageContent slug={slug} />

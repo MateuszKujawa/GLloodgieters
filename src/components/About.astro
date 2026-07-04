@@ -1,0 +1,122 @@
+---
+import { useTranslations, defaultLang, type Lang } from "../i18n/utils";
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+
+const stats = [
+  { number: t("about.stat1.number"), label: t("about.stat1.label") },
+  { number: t("about.stat2.number"), label: t("about.stat2.label") },
+  { number: t("about.stat3.number"), label: t("about.stat3.label") },
+];
+---
+
+<section id="about" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+
+      <!-- Content -->
+      <div>
+        <div data-reveal>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600 sm:text-sm">
+            {t("about.eyebrow")}
+          </span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl lg:text-5xl">
+            {t("about.title1")}<br />
+            <span class="text-amber-500">{t("about.title2")}</span>
+          </h2>
+          <p class="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
+            {t("about.description")}
+          </p>
+        </div>
+
+        <!-- Stats -->
+        <dl id="about-stats" class="mt-10 grid grid-cols-3 gap-4 sm:gap-6" data-reveal data-delay="2">
+          {
+            stats.map((stat, i) => {
+              const suffix = stat.number.replace(/[0-9]/g, "");
+              const target = parseInt(stat.number.replace(/\D/g, ""), 10);
+              return (
+                <div
+                  class="relative overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 p-4 text-center sm:p-6"
+                  data-reveal
+                  data-delay={String(i + 1)}
+                >
+                  <dt
+                    class="text-2xl font-black text-amber-500 sm:text-3xl"
+                    data-counter-target={target}
+                    data-counter-suffix={suffix}
+                  >
+                    0{suffix}
+                  </dt>
+                  <dd class="mt-1 text-xs font-semibold leading-tight text-slate-500 sm:text-sm">
+                    {stat.label}
+                  </dd>
+                </div>
+              );
+            })
+          }
+        </dl>
+      </div>
+
+      <!-- Logos diagonal layout -->
+      <div class="relative flex flex-col items-center gap-0 py-4" data-reveal data-delay="2">
+        <div class="w-3/5 self-start overflow-hidden rounded-3xl shadow-xl shadow-slate-200">
+          <img
+            src="/images/logo/MiecioLG.png"
+            alt="Miecio.LG"
+            class="h-auto w-full object-contain"
+            loading="lazy"
+          />
+        </div>
+        <div class="-mt-8 w-3/5 self-end overflow-hidden rounded-3xl shadow-xl shadow-slate-200">
+          <img
+            src="/images/logo/krystluv.png"
+            alt="Krystluv"
+            class="h-auto w-full object-contain"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const counters = document.querySelectorAll<HTMLElement>("[data-counter-target]");
+  if (counters.length === 0) throw new Error("skip");
+
+  let fired = false;
+
+  function runCounters() {
+    if (fired) return;
+    fired = true;
+
+    counters.forEach((el) => {
+      const target = parseInt(el.dataset.counterTarget ?? "0", 10);
+      const suffix = el.dataset.counterSuffix ?? "";
+      const duration = target >= 500 ? 1800 : 1200;
+      const startTime = performance.now();
+
+      function tick(now: number) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => { if (entries.some((e) => e.isIntersecting)) runCounters(); },
+    { threshold: 0.3 }
+  );
+
+  const stats = document.getElementById("about-stats");
+  if (stats) observer.observe(stats);
+</script>

@@ -1,0 +1,461 @@
+---
+import { useTranslations, getLangPath, getServicePath, getProjectPath, defaultLang, type Lang } from "../i18n/utils";
+import { languages } from "../i18n/ui";
+import { SITE } from "../data/site";
+import { servicePages } from "../i18n/servicePages";
+import { getLatestProjects } from "../i18n/projects";
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+
+const path = Astro.url.pathname;
+const isOnServicePage = path.includes('/services/');
+const isOnProjectPage = path.includes('/projects/');
+
+const base = getLangPath(lang);
+
+const serviceDropdown = servicePages[lang].map((page) => ({
+  title: page.title,
+  icon:  page.icon,
+  href:  getServicePath(lang, page.slug),
+}));
+
+const projectDropdown = getLatestProjects(3).map((project) => ({
+  title: t(`projects.p${project.index}.title` as any),
+  icon:  project.icon,
+  href:  getProjectPath(lang, project.slug),
+}));
+
+const LANGUAGE_OPTIONS = Object.keys(languages) as Lang[];
+
+const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "🇵🇱" };
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+
+    <!-- Logo -->
+    <a href={base} class="flex shrink-0 items-center gap-2">
+      <span class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-amber-400 text-amber-500">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">plumbing</span>
+      </span>
+      <span class="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+        GL<span class="text-amber-500">loodgieters</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden items-center gap-6 text-sm font-semibold tracking-wide text-slate-600 lg:flex">
+
+      <!-- 1. Services dropdown -->
+      <li class="relative" id="services-nav-item">
+        <button
+          id="services-toggle"
+          type="button"
+          data-nav-active={isOnServicePage ? "true" : undefined}
+          class={`flex items-center gap-0.5 transition-colors hover:text-amber-500${isOnServicePage ? " text-amber-500" : ""}`}
+          aria-expanded="false"
+          aria-controls="services-dropdown"
+        >
+          {t("nav.services")}
+          <span class="services-chevron material-symbols-outlined text-sm transition-transform duration-200" aria-hidden="true">
+            expand_more
+          </span>
+        </button>
+        <div id="services-dropdown" role="menu" class="nav-dropdown absolute left-1/2 top-full z-50 mt-2 w-80 -translate-x-1/2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md shadow-slate-900/10">
+          <a href={`${base}#services`} class="flex items-center gap-2 border-b border-slate-100 px-4 py-3 text-xs font-bold uppercase tracking-widest text-amber-600 transition-colors hover:bg-amber-50">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">apps</span>
+            {t("services.viewAll")}
+          </a>
+          <div class="p-2">
+            {serviceDropdown.map((item) => (
+              <a href={item.href} class="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-amber-50">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">{item.icon}</span>
+                </span>
+                <span class="text-sm font-semibold leading-tight text-slate-700">{item.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </li>
+
+      <!-- 2. About -->
+      <li>
+        <a href={`${base}#about`} class="transition-colors hover:text-amber-500">
+          {t("nav.about")}
+        </a>
+      </li>
+
+      <!-- 3. Projects dropdown -->
+      <li class="relative" id="projects-nav-item">
+        <button
+          id="projects-toggle"
+          type="button"
+          data-nav-active={isOnProjectPage ? "true" : undefined}
+          class={`flex items-center gap-0.5 transition-colors hover:text-amber-500${isOnProjectPage ? " text-amber-500" : ""}`}
+          aria-expanded="false"
+          aria-controls="projects-dropdown"
+        >
+          {t("nav.projects")}
+          <span class="projects-chevron material-symbols-outlined text-sm transition-transform duration-200" aria-hidden="true">
+            expand_more
+          </span>
+        </button>
+        <div id="projects-dropdown" role="menu" class="nav-dropdown absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md shadow-slate-900/10">
+          <a href={`${base}#projects`} class="flex items-center gap-2 border-b border-slate-100 px-4 py-3 text-xs font-bold uppercase tracking-widest text-amber-600 transition-colors hover:bg-amber-50">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">grid_view</span>
+            {t("projects.viewAll")}
+          </a>
+          <div class="p-2">
+            {projectDropdown.map((item) => (
+              <a href={item.href} class="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-amber-50">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">{item.icon}</span>
+                </span>
+                <span class="text-sm font-semibold leading-tight text-slate-700">{item.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </li>
+
+      <!-- 4. Contact -->
+      <li>
+        <a href={`${base}#contact`} class="transition-colors hover:text-amber-500">
+          {t("nav.contact")}
+        </a>
+      </li>
+    </ul>
+
+    <!-- Right controls -->
+    <div class="flex items-center gap-3">
+      <a
+        href={`tel:${SITE.phoneHref}`}
+        class="hidden items-center gap-2 rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-slate-950 transition-colors duration-200 ease-in-out hover:bg-amber-300 sm:flex"
+      >
+        <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+        {SITE.phoneDisplay}
+      </a>
+
+      <!-- Desktop language picker -->
+      <div class="relative hidden sm:block" id="lang-picker">
+        <button
+          id="lang-toggle"
+          type="button"
+          class="flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-amber-400 hover:text-amber-600"
+          aria-expanded="false"
+          aria-label={t("nav.selectLanguage")}
+        >
+          <span class="material-symbols-outlined text-base text-slate-400" aria-hidden="true">language</span>
+          <span>{lang.toUpperCase()}</span>
+          <span class="lang-chevron material-symbols-outlined text-sm text-slate-400 transition-transform duration-200" aria-hidden="true">expand_more</span>
+        </button>
+        <div
+          id="lang-dropdown"
+          class="nav-dropdown absolute right-0 top-full z-50 mt-2 min-w-32 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md shadow-slate-900/10"
+        >
+          <div class="p-1.5">
+            {LANGUAGE_OPTIONS.map((code) => (
+              <button
+                type="button"
+                data-lang={code}
+                class={`flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors hover:bg-amber-50 hover:text-amber-600${code === lang ? " text-amber-600" : " text-slate-700"}`}
+              >
+                <span class="material-symbols-outlined text-base text-slate-300" aria-hidden="true">language</span>
+                <span>{code.toUpperCase()}</span>
+                {code === lang && (
+                  <span class="material-symbols-outlined ml-auto text-sm text-amber-500" aria-hidden="true">check</span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-amber-400 hover:text-amber-500 lg:hidden"
+        aria-label={t("nav.openMenu")}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span id="menu-icon" class="material-symbols-outlined transition-[font-variation-settings] duration-200" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu: starts collapsed, JS animates max-height -->
+  <div
+    id="mobile-menu"
+    class="overflow-hidden border-t border-slate-200 bg-white transition-[max-height] duration-300 ease-in-out lg:hidden"
+    style="max-height:0"
+  >
+    <ul class="flex flex-col gap-1 px-4 py-4 text-sm font-semibold text-slate-600">
+
+      <!-- Services expandable -->
+      <li>
+        <button
+          id="mob-services-toggle"
+          type="button"
+          data-nav-active={isOnServicePage ? "true" : undefined}
+          class={`flex w-full items-center justify-between rounded-lg px-3 py-2 transition-colors hover:bg-amber-50 hover:text-amber-600${isOnServicePage ? " text-amber-600" : ""}`}
+        >
+          {t("nav.services")}
+          <span class="mob-services-chevron material-symbols-outlined text-base transition-transform duration-200" aria-hidden="true">expand_more</span>
+        </button>
+        <ul
+          id="mob-services-menu"
+          class="mt-1 space-y-0.5 overflow-hidden pl-3 transition-[max-height] duration-200 ease-in-out"
+          style="max-height:0"
+        >
+          <li>
+            <a href={`${base}#services`} class="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wide text-amber-600 hover:bg-amber-50">
+              {t("services.viewAll")}
+            </a>
+          </li>
+          {serviceDropdown.map((item) => (
+            <li>
+              <a href={item.href} class="flex items-center gap-2 rounded-lg px-3 py-2 transition-colors hover:bg-amber-50 hover:text-amber-600">
+                <span class="material-symbols-outlined text-sm text-amber-500" aria-hidden="true">{item.icon}</span>
+                {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+
+      <!-- About -->
+      <li>
+        <a href={`${base}#about`} class="block rounded-lg px-3 py-2 transition-colors hover:bg-amber-50 hover:text-amber-600">
+          {t("nav.about")}
+        </a>
+      </li>
+
+      <!-- Projects expandable -->
+      <li>
+        <button
+          id="mob-projects-toggle"
+          type="button"
+          data-nav-active={isOnProjectPage ? "true" : undefined}
+          class={`flex w-full items-center justify-between rounded-lg px-3 py-2 transition-colors hover:bg-amber-50 hover:text-amber-600${isOnProjectPage ? " text-amber-600" : ""}`}
+        >
+          {t("nav.projects")}
+          <span class="mob-projects-chevron material-symbols-outlined text-base transition-transform duration-200" aria-hidden="true">expand_more</span>
+        </button>
+        <ul
+          id="mob-projects-menu"
+          class="mt-1 space-y-0.5 overflow-hidden pl-3 transition-[max-height] duration-200 ease-in-out"
+          style="max-height:0"
+        >
+          <li>
+            <a href={`${base}#projects`} class="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wide text-amber-600 hover:bg-amber-50">
+              {t("projects.viewAll")}
+            </a>
+          </li>
+          {projectDropdown.map((item) => (
+            <li>
+              <a href={item.href} class="flex items-center gap-2 rounded-lg px-3 py-2 transition-colors hover:bg-amber-50 hover:text-amber-600">
+                <span class="material-symbols-outlined text-sm text-amber-500" aria-hidden="true">{item.icon}</span>
+                {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+
+      <!-- Contact -->
+      <li>
+        <a href={`${base}#contact`} class="block rounded-lg px-3 py-2 transition-colors hover:bg-amber-50 hover:text-amber-600">
+          {t("nav.contact")}
+        </a>
+      </li>
+
+      <!-- Mobile bottom bar: phone + language pills -->
+      <li class="mt-2 flex items-center justify-between gap-3 border-t border-slate-100 px-1 pt-3">
+        <a href={`tel:${SITE.phoneHref}`} class="flex items-center gap-2 rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+          {SITE.phoneDisplay}
+        </a>
+        <div class="flex items-center gap-1.5">
+          {LANGUAGE_OPTIONS.map((code) => (
+            <button
+              type="button"
+              data-lang={code}
+              class={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold transition-colors${code === lang ? " bg-amber-400 text-slate-950" : " border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-600"}`}
+            >
+              <span aria-hidden="true">{FLAGS[code]}</span>
+              <span>{code.toUpperCase()}</span>
+            </button>
+          ))}
+        </div>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  /* ── Helpers ── */
+  function slideOpen(el: HTMLElement) {
+    el.style.maxHeight = el.scrollHeight + "px";
+    el.addEventListener("transitionend", () => {
+      if (el.style.maxHeight !== "0px") el.style.maxHeight = "none";
+    }, { once: true });
+  }
+
+  function slideClose(el: HTMLElement) {
+    if (!el.style.maxHeight || el.style.maxHeight === "none") {
+      el.style.maxHeight = el.scrollHeight + "px";
+    }
+    requestAnimationFrame(() => { el.style.maxHeight = "0px"; });
+  }
+
+  /* ── Mobile hamburger ── */
+  const menuToggle = document.getElementById("menu-toggle") as HTMLButtonElement | null;
+  const mobileMenu = document.getElementById("mobile-menu") as HTMLElement | null;
+  const menuIcon   = document.getElementById("menu-icon");
+  let mobileOpen = false;
+
+  menuToggle?.addEventListener("click", () => {
+    mobileOpen = !mobileOpen;
+    menuToggle.setAttribute("aria-expanded", String(mobileOpen));
+    if (menuIcon) menuIcon.textContent = mobileOpen ? "close" : "menu";
+    if (mobileMenu) mobileOpen ? slideOpen(mobileMenu) : slideClose(mobileMenu);
+  });
+
+  /* ── Reusable desktop dropdown factory ── */
+  function initDesktopDropdown(
+    navItemId: string,
+    toggleId: string,
+    dropdownId: string,
+    chevronClass: string
+  ) {
+    const navItem  = document.getElementById(navItemId);
+    const toggle   = document.getElementById(toggleId);
+    const dropdown = document.getElementById(dropdownId);
+    const chevron  = toggle?.querySelector<HTMLElement>("." + chevronClass);
+
+    let openTimer = 0, closeTimer = 0;
+
+    const openDrop = () => {
+      clearTimeout(closeTimer);
+      dropdown?.classList.add("open");
+      toggle?.setAttribute("aria-expanded", "true");
+      chevron?.classList.add("rotate-180");
+      toggle?.classList.add("text-amber-500");
+    };
+    const closeDrop = () => {
+      clearTimeout(openTimer);
+      dropdown?.classList.remove("open");
+      toggle?.setAttribute("aria-expanded", "false");
+      chevron?.classList.remove("rotate-180");
+      if ((toggle as HTMLElement | null)?.dataset.navActive !== "true") {
+        toggle?.classList.remove("text-amber-500");
+      }
+    };
+
+    navItem?.addEventListener("mouseenter", () => { openTimer  = window.setTimeout(openDrop,  80);  });
+    navItem?.addEventListener("mouseleave", () => { closeTimer = window.setTimeout(closeDrop, 120); });
+    toggle?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropdown?.classList.contains("open") ? closeDrop() : openDrop();
+    });
+    return closeDrop;
+  }
+
+  const closeServices = initDesktopDropdown("services-nav-item", "services-toggle", "services-dropdown", "services-chevron");
+  const closeProjects = initDesktopDropdown("projects-nav-item", "projects-toggle", "projects-dropdown", "projects-chevron");
+
+  /* ── Desktop language picker ── */
+  const langToggle   = document.getElementById("lang-toggle");
+  const langDropdown = document.getElementById("lang-dropdown");
+  const langChevron  = langToggle?.querySelector<HTMLElement>(".lang-chevron");
+
+  const openLang = () => {
+    langDropdown?.classList.add("open");
+    langToggle?.setAttribute("aria-expanded", "true");
+    langChevron?.classList.add("rotate-180");
+    langToggle?.classList.add("border-amber-400", "text-amber-600");
+  };
+  const closeLang = () => {
+    langDropdown?.classList.remove("open");
+    langToggle?.setAttribute("aria-expanded", "false");
+    langChevron?.classList.remove("rotate-180");
+    langToggle?.classList.remove("border-amber-400", "text-amber-600");
+  };
+
+  langToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    langDropdown?.classList.contains("open") ? closeLang() : openLang();
+  });
+
+  document.addEventListener("click", () => { closeServices(); closeProjects(); closeLang(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeServices(); closeProjects(); closeLang(); }
+  });
+
+  /* ── Reusable mobile sub-menu factory ── */
+  function initMobileSubmenu(toggleId: string, menuId: string, chevronClass: string) {
+    const toggle  = document.getElementById(toggleId) as HTMLElement | null;
+    const menu    = document.getElementById(menuId)   as HTMLElement | null;
+    const chevron = toggle?.querySelector<HTMLElement>("." + chevronClass);
+    const isActive = toggle?.dataset.navActive === "true";
+    let open = false;
+
+    toggle?.addEventListener("click", () => {
+      open = !open;
+      chevron?.classList.toggle("rotate-180", open);
+
+      if (open || isActive) {
+        toggle.classList.add("text-amber-600", "bg-amber-50");
+      } else {
+        toggle.classList.remove("bg-amber-50");
+        if (!isActive) toggle.classList.remove("text-amber-600");
+      }
+
+      if (menu) {
+        if (open) {
+          slideOpen(menu);
+          if (mobileMenu && mobileMenu.style.maxHeight !== "none" && mobileMenu.style.maxHeight) {
+            const cur = parseInt(mobileMenu.style.maxHeight) || 0;
+            mobileMenu.style.maxHeight = (cur + menu.scrollHeight) + "px";
+          }
+        } else {
+          const h = menu.scrollHeight;
+          slideClose(menu);
+          if (mobileMenu && mobileMenu.style.maxHeight !== "none" && mobileMenu.style.maxHeight) {
+            const cur = parseInt(mobileMenu.style.maxHeight) || 0;
+            mobileMenu.style.maxHeight = Math.max(0, cur - h) + "px";
+          }
+        }
+      }
+    });
+  }
+
+  initMobileSubmenu("mob-services-toggle", "mob-services-menu", "mob-services-chevron");
+  initMobileSubmenu("mob-projects-toggle", "mob-projects-menu", "mob-projects-chevron");
+
+  /* ── Language switcher ── */
+  const KNOWN   = ["en", "nl", "pl"];
+  const DEFAULT = "en";
+  const ONE_YEAR = 60 * 60 * 24 * 365;
+
+  function switchLang(value: string) {
+    document.cookie = `lang=${value};path=/;max-age=${ONE_YEAR}`;
+    sessionStorage.setItem("scrollY", String(window.scrollY));
+
+    const raw   = window.location.pathname;
+    const first = raw.split("/")[1] || "";
+    const cur   = KNOWN.includes(first) ? first : DEFAULT;
+    let sub     = cur !== DEFAULT ? raw.slice(("/" + cur).length) || "/" : raw;
+    if (!sub.startsWith("/")) sub = "/" + sub;
+
+    const prefix = value === DEFAULT ? "" : "/" + value;
+    window.location.href = (prefix + sub) || "/";
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => switchLang(btn.dataset.lang!));
+  });
+</script>

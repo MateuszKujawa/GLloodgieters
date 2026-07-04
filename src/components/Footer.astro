@@ -1,0 +1,137 @@
+---
+import { useTranslations, getLangPath, getServicePath, defaultLang, type Lang } from "../i18n/utils";
+import { SITE } from "../data/site";
+import { servicePages } from "../i18n/servicePages";
+
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+
+const NAV_LINKS = [
+  { label: t("nav.services"), href: "#services" },
+  { label: t("nav.about"), href: "#about" },
+  { label: t("nav.projects"), href: "#projects" },
+  { label: t("nav.contact"), href: "#contact" },
+];
+
+const serviceLinks = servicePages[lang].map((page) => ({
+  title: page.title,
+  href: getServicePath(lang, page.slug),
+}));
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-slate-900 text-slate-400">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+      <!-- Brand -->
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a href={getLangPath(lang)} class="inline-flex items-center gap-2">
+          <span
+            class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-amber-400 text-amber-400"
+          >
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">plumbing</span>
+          </span>
+          <span class="text-lg font-extrabold tracking-tight text-white">
+            GL<span class="text-amber-400">loodgieters</span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed">{t("footer.tagline")}</p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h3 class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-300">
+          {t("footer.nav")}
+        </h3>
+        <ul class="space-y-2.5">
+          {
+            NAV_LINKS.map((link) => (
+              <li>
+                <a
+                  href={getLangPath(lang) + link.href}
+                  class="text-sm transition-colors hover:text-amber-400"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-300">
+          {t("footer.servicesLabel")}
+        </h3>
+        <ul class="space-y-2.5">
+          {
+            serviceLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-sm transition-colors hover:text-amber-400">
+                  {link.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-300">
+          {t("nav.contact")}
+        </h3>
+        <ul class="space-y-3">
+          <li>
+            <a
+              href={`tel:${SITE.phone1Href}`}
+              class="flex items-center gap-2 text-sm transition-colors hover:text-amber-400"
+            >
+              <span class="material-symbols-outlined text-base text-amber-500" aria-hidden="true">
+                call
+              </span>
+              {SITE.phone1Display}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`tel:${SITE.phone2Href}`}
+              class="flex items-center gap-2 text-sm transition-colors hover:text-amber-400"
+            >
+              <span class="material-symbols-outlined text-base text-amber-500" aria-hidden="true">
+                call
+              </span>
+              {SITE.phone2Display}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://wa.me/${SITE.phone1Whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 text-sm transition-colors hover:text-amber-400"
+            >
+              <span class="material-symbols-outlined text-base text-amber-500" aria-hidden="true">
+                chat
+              </span>
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-8 text-xs sm:flex-row">
+      <p>
+        © {year} {SITE.name}. {t("footer.copyright")}
+      </p>
+      <p class="text-slate-600">
+        Netherlands
+      </p>
+    </div>
+  </div>
+</footer>

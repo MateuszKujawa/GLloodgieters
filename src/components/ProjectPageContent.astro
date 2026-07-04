@@ -1,0 +1,134 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "./Navbar.astro";
+import Footer from "./Footer.astro";
+import { useTranslations, getLangPath, defaultLang, type Lang } from "../i18n/utils";
+import { projectMeta } from "../i18n/projects";
+import { SITE } from "../data/site";
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
+const t = useTranslations(lang);
+
+const project = projectMeta.find((p) => p.slug === slug);
+const category    = project ? t(`projects.p${project.index}.category`    as any) : "";
+const title       = project ? t(`projects.p${project.index}.title`        as any) : "";
+const description = project ? t(`projects.p${project.index}.description`  as any) : "";
+---
+
+<Layout title={project ? `${title} – GLloodgieters` : t("meta.title")}>
+  <Navbar />
+
+  {
+    project ? (
+      <main>
+        {/* Page hero */}
+        <section class="border-b border-slate-100 bg-amber-50 py-12 sm:py-16">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <a
+              href={`${getLangPath(lang)}#projects`}
+              class="inline-flex items-center gap-1 text-sm font-semibold text-amber-600 transition-colors hover:text-amber-500"
+            >
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+              {t("projectPage.back")}
+            </a>
+
+            <div class="mt-6 flex items-start gap-5">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-amber-400 to-amber-500 text-slate-950 shadow-lg shadow-amber-200">
+                <span class="material-symbols-outlined text-3xl" aria-hidden="true">
+                  {project.icon}
+                </span>
+              </div>
+              <div>
+                <span class="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">
+                  {category}
+                </span>
+                <h1 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl lg:text-4xl">
+                  {title}
+                </h1>
+                <p class="mt-1.5 text-sm font-semibold text-slate-500">
+                  {t("projects.location")} · {project.date.slice(0, 4)}
+                </p>
+              </div>
+            </div>
+
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              {description}
+            </p>
+          </div>
+        </section>
+
+        {/* Photo placeholder */}
+        <section class="bg-white py-10">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div class="flex aspect-video max-h-96 items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50">
+              <div class="text-center">
+                <span class="material-symbols-outlined text-7xl text-slate-300" aria-hidden="true">
+                  photo_camera
+                </span>
+                <p class="mt-3 text-sm font-semibold text-slate-400">{t("projects.comingSoon")}</p>
+              </div>
+            </div>
+
+            {/* Second placeholder frame for gallery feel */}
+            <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {Array.from({ length: 3 }).map(() => (
+                <div class="flex aspect-video items-center justify-center overflow-hidden rounded-2xl border border-slate-100 bg-slate-50">
+                  <span class="material-symbols-outlined text-3xl text-slate-200" aria-hidden="true">
+                    image
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section class="bg-amber-50 py-14 sm:py-16">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-linear-to-br from-amber-400 to-amber-500 p-8 text-center shadow-xl shadow-amber-200 sm:p-12">
+              <h2 class="text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                {t("servicePage.contactCta")}
+              </h2>
+              <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <a
+                  href={`tel:${SITE.phone1Href}`}
+                  class="flex items-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-800"
+                >
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+                  {SITE.phone1Display}
+                </a>
+                <a
+                  href={`tel:${SITE.phone2Href}`}
+                  class="flex items-center gap-2 rounded-full bg-white/30 px-6 py-3 text-sm font-bold text-slate-950 backdrop-blur-sm transition-colors hover:bg-white/50"
+                >
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+                  {SITE.phone2Display}
+                </a>
+                <a
+                  href={`https://wa.me/${SITE.phone1Whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2 rounded-full bg-white/30 px-6 py-3 text-sm font-bold text-slate-950 backdrop-blur-sm transition-colors hover:bg-white/50"
+                >
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">chat</span>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    ) : (
+      <main class="flex min-h-96 items-center justify-center">
+        <p class="text-slate-500">Project not found.</p>
+      </main>
+    )
+  }
+
+  <Footer />
+</Layout>

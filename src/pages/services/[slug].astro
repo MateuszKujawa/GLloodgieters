@@ -1,0 +1,12 @@
+---
+import ServicePageContent from "../../components/ServicePageContent.astro";
+import { SERVICE_SLUGS } from "../../i18n/servicePages";
+
+export function getStaticPaths() {
+  return SERVICE_SLUGS.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<ServicePageContent slug={slug} />
