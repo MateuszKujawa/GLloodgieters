@@ -37,6 +37,8 @@ export const ui = {
     "about.title2": "one mission",
     "about.description":
       "We are two companies working together for clients across the Netherlands. Over 1,000 modular homes have been built under our hands, with a focus on comprehensive plumbing from A to Z. With 30 years of combined experience we can locate and fix any issue — and we also handle electrical work, interior finishing and complete bathroom renovations.",
+    "about.description2":
+      "We work exclusively with proven materials, use professional equipment and always meet agreed deadlines. Every job is handled individually, with expert advice and solutions tailored to each client's needs. Whether you are finishing a new apartment, renovating a home or refreshing an interior — you can count on our experience, precision and full commitment. Our goal is to deliver installations and finishes that are not only aesthetically pleasing, but durable and functional for many years to come.",
     "about.stat1.number": "30+",
     "about.stat1.label": "Years of experience",
     "about.stat2.number": "1000+",
@@ -109,6 +111,8 @@ export const ui = {
     "about.title2": "één missie",
     "about.description":
       "Wij zijn twee bedrijven die samenwerken voor klanten door heel Nederland. Meer dan 1.000 modulaire woningen zijn onder onze handen totstandgekomen, met de nadruk op volledige loodgieterij van A tot Z. Met 30 jaar gecombineerde ervaring kunnen wij elke storing opsporen en verhelpen — en wij verzorgen ook elektra, interieurafwerking en complete badkamerrenovaties.",
+    "about.description2":
+      "Wij werken uitsluitend met bewezen materialen, gebruiken professioneel gereedschap en houden ons altijd aan de afgesproken termijnen. Elke opdracht wordt individueel uitgevoerd, met vakkundig advies en oplossingen op maat voor de klant. Of u nu een nieuw appartement afwerkt, een woning renoveert of een interieur opfrist — u kunt rekenen op onze ervaring, nauwkeurigheid en volledige inzet. Ons doel is het realiseren van installaties en afwerkingen die niet alleen esthetisch zijn, maar ook duurzaam en functioneel voor vele jaren.",
     "about.stat1.number": "30+",
     "about.stat1.label": "Jaar ervaring",
     "about.stat2.number": "1000+",
@@ -181,6 +185,8 @@ export const ui = {
     "about.title2": "jedna misja",
     "about.description":
       "Jesteśmy dwiema firmami współpracującymi ze sobą dla różnych klientów w całej Holandii. Spod naszych rąk wyszło ponad 1000 domków modułowych z naciskiem na kompleksową hydraulikę od A do Z. Dzięki 30-letniemu doświadczeniu jesteśmy w stanie zlokalizować i naprawić każdą usterkę — zajmujemy się też elektryką, wykończeniami wnętrz i kompleksowymi łazienkami.",
+    "about.description2":
+      "Pracujemy wyłącznie na sprawdzonych materiałach, korzystamy z profesjonalnego sprzętu i zawsze dotrzymujemy ustalonych terminów. Każde zlecenie realizujemy indywidualnie, oferując fachowe doradztwo oraz rozwiązania dopasowane do potrzeb klienta. Niezależnie od tego, czy wykańczasz nowe mieszkanie, remontujesz dom czy odświeżasz wnętrze — możesz liczyć na nasze doświadczenie, dokładność i pełne zaangażowanie. Naszym celem jest stworzenie instalacji i wykończeń, które będą nie tylko estetyczne, ale również trwałe i funkcjonalne na długie lata.",
     "about.stat1.number": "30+",
     "about.stat1.label": "Lat doświadczenia",
     "about.stat2.number": "1000+",
