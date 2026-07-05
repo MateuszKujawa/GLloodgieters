@@ -59,7 +59,6 @@ const images = SERVICE_IMAGES[slug] ?? [];
   {
     page ? (
       <main>
-        <!-- Page hero -->
         <section class="border-b border-slate-100 bg-amber-50 py-12 sm:py-16">
           <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <a
@@ -90,11 +89,9 @@ const images = SERVICE_IMAGES[slug] ?? [];
           </div>
         </section>
 
-        <!-- Photo gallery -->
         <section class="bg-white py-10">
           <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 
-            {/* No photos yet → placeholder */}
             {images.length === 0 && (
               <div class="flex aspect-video max-h-80 items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50">
                 <div class="text-center">
@@ -104,7 +101,6 @@ const images = SERVICE_IMAGES[slug] ?? [];
               </div>
             )}
 
-            {/* 1 photo → constrained width, centered */}
             {images.length === 1 && (
               <div class="mx-auto max-w-lg overflow-hidden rounded-3xl">
                 <div class="aspect-4/3 overflow-hidden">
@@ -118,7 +114,6 @@ const images = SERVICE_IMAGES[slug] ?? [];
               </div>
             )}
 
-            {/* 2 photos → side by side */}
             {images.length === 2 && (
               <div class="grid grid-cols-2 gap-3">
                 {images.map((src, i) => (
@@ -134,7 +129,6 @@ const images = SERVICE_IMAGES[slug] ?? [];
               </div>
             )}
 
-            {/* 3+ photos → hero + grid */}
             {images.length >= 3 && (
               <div class="space-y-3">
                 <div class="aspect-4/3 overflow-hidden rounded-3xl">
@@ -163,7 +157,6 @@ const images = SERVICE_IMAGES[slug] ?? [];
           </div>
         </section>
 
-        <!-- Scope of work -->
         <section class="bg-white py-10">
           <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <h2 class="text-xl font-extrabold text-slate-900 sm:text-2xl">
@@ -185,7 +178,6 @@ const images = SERVICE_IMAGES[slug] ?? [];
           </div>
         </section>
 
-        <!-- CTA -->
         <section class="bg-amber-50 py-14 sm:py-16">
           <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div class="rounded-3xl bg-linear-to-br from-amber-400 to-amber-500 p-8 text-center shadow-xl shadow-amber-200 sm:p-12">

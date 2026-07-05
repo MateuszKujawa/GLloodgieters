@@ -25,7 +25,6 @@ const year = new Date().getFullYear();
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
-      <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-1">
         <a href={getLangPath(lang)} class="inline-flex items-center gap-2">
           <span
@@ -40,7 +39,6 @@ const year = new Date().getFullYear();
         <p class="mt-4 text-sm leading-relaxed">{t("footer.tagline")}</p>
       </div>
 
-      <!-- Navigation -->
       <div>
         <h3 class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-300">
           {t("footer.nav")}
@@ -61,7 +59,6 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
-      <!-- Services -->
       <div>
         <h3 class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-300">
           {t("footer.servicesLabel")}
@@ -79,7 +76,6 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
-      <!-- Contact -->
       <div>
         <h3 class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-300">
           {t("nav.contact")}
@@ -124,13 +120,9 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <!-- Bottom bar -->
     <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-8 text-xs sm:flex-row">
       <p>
         © {year} {SITE.name}. {t("footer.copyright")}
-      </p>
-      <p class="text-slate-600">
-        Netherlands
       </p>
     </div>
   </div>

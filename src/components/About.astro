@@ -15,7 +15,6 @@ const stats = [
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
-      <!-- Content -->
       <div>
         <div data-reveal>
           <span class="text-xs font-bold uppercase tracking-widest text-amber-600 sm:text-sm">
@@ -33,7 +32,6 @@ const stats = [
           </p>
         </div>
 
-        <!-- Stats -->
         <dl id="about-stats" class="mt-10 grid grid-cols-3 gap-4 sm:gap-6" data-reveal data-delay="2">
           {
             stats.map((stat, i) => {
@@ -62,7 +60,6 @@ const stats = [
         </dl>
       </div>
 
-      <!-- Logos diagonal layout -->
       <div class="relative flex flex-col items-center gap-0 py-4" data-reveal data-delay="2">
         <div class="w-3/5 self-start overflow-hidden rounded-3xl shadow-xl shadow-slate-200">
           <img
@@ -104,7 +101,6 @@ const stats = [
       function tick(now: number) {
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        // ease-out cubic
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = Math.round(eased * target);
         el.textContent = current + suffix;

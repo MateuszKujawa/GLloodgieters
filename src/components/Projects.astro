@@ -1,5 +1,5 @@
 ---
-import { useTranslations, defaultLang, getProjectPath, type Lang } from "../i18n/utils";
+import { useTranslations, defaultLang, getLangPath, getProjectPath, type Lang } from "../i18n/utils";
 import { getLatestProjects } from "../i18n/projects";
 
 const lang = (Astro.currentLocale ?? defaultLang) as Lang;
@@ -31,7 +31,6 @@ const t = useTranslations(lang);
               data-reveal
               data-delay={String(i + 1)}
             >
-              {/* Photo placeholder */}
               <div class="relative flex aspect-video items-center justify-center overflow-hidden bg-slate-100">
                 <div class="pointer-events-none absolute inset-0 bg-linear-to-br from-slate-100 to-slate-200" />
                 <div class="pointer-events-none absolute inset-0 bg-linear-to-br from-amber-50 to-amber-100 opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100" />
@@ -48,7 +47,6 @@ const t = useTranslations(lang);
                 </div>
               </div>
 
-              {/* Content */}
               <div class="flex flex-1 flex-col p-5">
                 <span class="inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 transition-colors duration-200 group-hover:bg-amber-100">
                   {category}
@@ -74,6 +72,16 @@ const t = useTranslations(lang);
           );
         })
       }
+    </div>
+
+    <div class="mt-12 flex justify-center" data-reveal>
+      <a
+        href={`${getLangPath(lang)}projects/`}
+        class="inline-flex items-center gap-2 rounded-full border-2 border-amber-400 px-8 py-3 text-sm font-bold text-slate-800 transition-colors duration-200 hover:bg-amber-400 hover:text-slate-950"
+      >
+        {t("projects.viewAll")}
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+      </a>
     </div>
   </div>
 </section>

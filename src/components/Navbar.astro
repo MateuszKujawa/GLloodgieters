@@ -27,8 +27,6 @@ const projectDropdown = getLatestProjects(3).map((project) => ({
 }));
 
 const LANGUAGE_OPTIONS = Object.keys(languages) as Lang[];
-
-const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "🇵🇱" };
 ---
 
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
@@ -47,7 +45,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
     <!-- Desktop nav -->
     <ul class="hidden items-center gap-6 text-sm font-semibold tracking-wide text-slate-600 lg:flex">
 
-      <!-- 1. Services dropdown -->
       <li class="relative" id="services-nav-item">
         <button
           id="services-toggle"
@@ -80,14 +77,12 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
         </div>
       </li>
 
-      <!-- 2. About -->
       <li>
         <a href={`${base}#about`} class="transition-colors hover:text-amber-500">
           {t("nav.about")}
         </a>
       </li>
 
-      <!-- 3. Projects dropdown -->
       <li class="relative" id="projects-nav-item">
         <button
           id="projects-toggle"
@@ -103,7 +98,7 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
           </span>
         </button>
         <div id="projects-dropdown" role="menu" class="nav-dropdown absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md shadow-slate-900/10">
-          <a href={`${base}#projects`} class="flex items-center gap-2 border-b border-slate-100 px-4 py-3 text-xs font-bold uppercase tracking-widest text-amber-600 transition-colors hover:bg-amber-50">
+          <a href={`${base}projects/`} class="flex items-center gap-2 border-b border-slate-100 px-4 py-3 text-xs font-bold uppercase tracking-widest text-amber-600 transition-colors hover:bg-amber-50">
             <span class="material-symbols-outlined text-base" aria-hidden="true">grid_view</span>
             {t("projects.viewAll")}
           </a>
@@ -120,7 +115,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
         </div>
       </li>
 
-      <!-- 4. Contact -->
       <li>
         <a href={`${base}#contact`} class="transition-colors hover:text-amber-500">
           {t("nav.contact")}
@@ -138,7 +132,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
         {SITE.phoneDisplay}
       </a>
 
-      <!-- Desktop language picker -->
       <div class="relative hidden sm:block" id="lang-picker">
         <button
           id="lang-toggle"
@@ -186,7 +179,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
     </div>
   </nav>
 
-  <!-- Mobile menu: starts collapsed, JS animates max-height -->
   <div
     id="mobile-menu"
     class="overflow-hidden border-t border-slate-200 bg-white transition-[max-height] duration-300 ease-in-out lg:hidden"
@@ -194,7 +186,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
   >
     <ul class="flex flex-col gap-1 px-4 py-4 text-sm font-semibold text-slate-600">
 
-      <!-- Services expandable -->
       <li>
         <button
           id="mob-services-toggle"
@@ -226,14 +217,12 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
         </ul>
       </li>
 
-      <!-- About -->
       <li>
         <a href={`${base}#about`} class="block rounded-lg px-3 py-2 transition-colors hover:bg-amber-50 hover:text-amber-600">
           {t("nav.about")}
         </a>
       </li>
 
-      <!-- Projects expandable -->
       <li>
         <button
           id="mob-projects-toggle"
@@ -250,7 +239,7 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
           style="max-height:0"
         >
           <li>
-            <a href={`${base}#projects`} class="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wide text-amber-600 hover:bg-amber-50">
+            <a href={`${base}projects/`} class="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wide text-amber-600 hover:bg-amber-50">
               {t("projects.viewAll")}
             </a>
           </li>
@@ -265,28 +254,25 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
         </ul>
       </li>
 
-      <!-- Contact -->
       <li>
         <a href={`${base}#contact`} class="block rounded-lg px-3 py-2 transition-colors hover:bg-amber-50 hover:text-amber-600">
           {t("nav.contact")}
         </a>
       </li>
 
-      <!-- Mobile bottom bar: phone + language pills -->
       <li class="mt-2 flex items-center justify-between gap-3 border-t border-slate-100 px-1 pt-3">
         <a href={`tel:${SITE.phoneHref}`} class="flex items-center gap-2 rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300">
           <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
           {SITE.phoneDisplay}
         </a>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-0.5 rounded-full border border-slate-200 bg-slate-50 p-1">
           {LANGUAGE_OPTIONS.map((code) => (
             <button
               type="button"
               data-lang={code}
-              class={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold transition-colors${code === lang ? " bg-amber-400 text-slate-950" : " border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-600"}`}
+              class={`cursor-pointer rounded-full px-3 py-1 text-xs font-bold transition-colors${code === lang ? " bg-amber-400 text-slate-950" : " text-slate-500 hover:text-amber-600"}`}
             >
-              <span aria-hidden="true">{FLAGS[code]}</span>
-              <span>{code.toUpperCase()}</span>
+              {code.toUpperCase()}
             </button>
           ))}
         </div>
@@ -296,7 +282,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
 </header>
 
 <script>
-  /* ── Helpers ── */
   function slideOpen(el: HTMLElement) {
     el.style.maxHeight = el.scrollHeight + "px";
     el.addEventListener("transitionend", () => {
@@ -311,7 +296,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
     requestAnimationFrame(() => { el.style.maxHeight = "0px"; });
   }
 
-  /* ── Mobile hamburger ── */
   const menuToggle = document.getElementById("menu-toggle") as HTMLButtonElement | null;
   const mobileMenu = document.getElementById("mobile-menu") as HTMLElement | null;
   const menuIcon   = document.getElementById("menu-icon");
@@ -324,7 +308,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
     if (mobileMenu) mobileOpen ? slideOpen(mobileMenu) : slideClose(mobileMenu);
   });
 
-  /* ── Reusable desktop dropdown factory ── */
   function initDesktopDropdown(
     navItemId: string,
     toggleId: string,
@@ -367,7 +350,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
   const closeServices = initDesktopDropdown("services-nav-item", "services-toggle", "services-dropdown", "services-chevron");
   const closeProjects = initDesktopDropdown("projects-nav-item", "projects-toggle", "projects-dropdown", "projects-chevron");
 
-  /* ── Desktop language picker ── */
   const langToggle   = document.getElementById("lang-toggle");
   const langDropdown = document.getElementById("lang-dropdown");
   const langChevron  = langToggle?.querySelector<HTMLElement>(".lang-chevron");
@@ -395,7 +377,6 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
     if (e.key === "Escape") { closeServices(); closeProjects(); closeLang(); }
   });
 
-  /* ── Reusable mobile sub-menu factory ── */
   function initMobileSubmenu(toggleId: string, menuId: string, chevronClass: string) {
     const toggle  = document.getElementById(toggleId) as HTMLElement | null;
     const menu    = document.getElementById(menuId)   as HTMLElement | null;
@@ -436,7 +417,16 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
   initMobileSubmenu("mob-services-toggle", "mob-services-menu", "mob-services-chevron");
   initMobileSubmenu("mob-projects-toggle", "mob-projects-menu", "mob-projects-chevron");
 
-  /* ── Language switcher ── */
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!mobileOpen) return;
+      mobileOpen = false;
+      menuToggle?.setAttribute("aria-expanded", "false");
+      if (menuIcon) menuIcon.textContent = "menu";
+      slideClose(mobileMenu!);
+    });
+  });
+
   const KNOWN   = ["en", "nl", "pl"];
   const DEFAULT = "en";
   const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -457,5 +447,9 @@ const FLAGS: Record<string, string> = { en: "🇬🇧", nl: "🇳🇱", pl: "�
 
   document.querySelectorAll<HTMLButtonElement>("[data-lang]").forEach((btn) => {
     btn.addEventListener("click", () => switchLang(btn.dataset.lang!));
+  });
+
+  document.querySelectorAll<HTMLSelectElement>(".mob-lang-select").forEach((sel) => {
+    sel.addEventListener("change", () => switchLang(sel.value));
   });
 </script>

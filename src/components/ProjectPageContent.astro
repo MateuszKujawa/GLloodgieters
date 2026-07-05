@@ -26,11 +26,10 @@ const description = project ? t(`projects.p${project.index}.description`  as any
   {
     project ? (
       <main>
-        {/* Page hero */}
         <section class="border-b border-slate-100 bg-amber-50 py-12 sm:py-16">
           <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <a
-              href={`${getLangPath(lang)}#projects`}
+              href={`${getLangPath(lang)}projects/`}
               class="inline-flex items-center gap-1 text-sm font-semibold text-amber-600 transition-colors hover:text-amber-500"
             >
               <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
@@ -62,7 +61,6 @@ const description = project ? t(`projects.p${project.index}.description`  as any
           </div>
         </section>
 
-        {/* Photo placeholder */}
         <section class="bg-white py-10">
           <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div class="flex aspect-video max-h-96 items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50">
@@ -74,7 +72,6 @@ const description = project ? t(`projects.p${project.index}.description`  as any
               </div>
             </div>
 
-            {/* Second placeholder frame for gallery feel */}
             <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {Array.from({ length: 3 }).map(() => (
                 <div class="flex aspect-video items-center justify-center overflow-hidden rounded-2xl border border-slate-100 bg-slate-50">
@@ -87,7 +84,6 @@ const description = project ? t(`projects.p${project.index}.description`  as any
           </div>
         </section>
 
-        {/* CTA */}
         <section class="bg-amber-50 py-14 sm:py-16">
           <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div class="rounded-3xl bg-linear-to-br from-amber-400 to-amber-500 p-8 text-center shadow-xl shadow-amber-200 sm:p-12">

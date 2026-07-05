@@ -31,13 +31,11 @@ const items = services[lang];
             data-reveal
             data-delay={String((index % 3) + 1)}
           >
-            {/* Subtle amber wash overlay on hover */}
             <div
               class="pointer-events-none absolute inset-0 rounded-3xl bg-linear-to-br from-amber-50/60 to-transparent opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100"
               aria-hidden="true"
             />
 
-            {/* Background number */}
             <span
               class="absolute -right-1 -top-3 text-6xl font-black text-slate-100 transition-all duration-400 group-hover:scale-110 group-hover:text-amber-200"
               aria-hidden="true"
@@ -45,7 +43,6 @@ const items = services[lang];
               {String(index + 1).padStart(2, "0")}
             </span>
 
-            {/* Icon tile */}
             <div class="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-amber-400 to-amber-500 text-slate-950 shadow-lg shadow-amber-200 transition-all duration-300 group-hover:scale-110 group-hover:shadow-amber-300/60">
               <span class="material-symbols-outlined text-2xl" aria-hidden="true">
                 {service.icon}
