@@ -15,7 +15,7 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "drainage",
       title: "Drainage & Sewage",
       description:
-        "Installation, repair and upgrading of sewage systems — soil stacks, pipe routing and full leak-tightness testing. We work in new builds and existing properties using the Geberit system.",
+        "Installation, repair and upgrading of sewage systems - soil stacks, pipe routing and full leak-tightness testing. We work in new builds and existing properties using the Geberit system.",
       tags: ["New builds", "Renovations"],
     },
     {
@@ -31,31 +31,23 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "underfloor-heating",
       title: "Underfloor Heating",
       description:
-        "Water-based underfloor heating systems for new builds and renovations — PEX pipe routing, manifold installation and commissioning.",
+        "Water-based underfloor heating systems for new builds and renovations - PEX pipe routing, manifold installation and commissioning.",
       tags: ["Comfort", "Energy savings"],
     },
     {
       icon: "heat_pump",
       slug: "heat-systems",
-      title: "Heat Pumps",
+      title: "Heat Pumps, A/C & Ventilation",
       description:
-        "Professional selection, installation and servicing of modern heat pumps for homes and businesses.",
+        "Heat pumps, air conditioning and HRV/WTW heat recovery ventilation - professional installation and servicing for maximum comfort and energy efficiency.",
       tags: ["Eco-friendly", "Energy-efficient"],
-    },
-    {
-      icon: "air",
-      slug: "heat-recovery",
-      title: "Heat Recovery Ventilation",
-      description:
-        "HRV systems providing a constant supply of fresh air while recovering warmth from outgoing air.",
-      tags: ["Fresh air", "Heat recovery"],
     },
     {
       icon: "bathtub",
       slug: "bathrooms",
       title: "Full Bathroom Renovations",
       description:
-        "Complete bathrooms built from scratch — water connections, tiling, grouting and full sanitary fixture installation.",
+        "Complete bathrooms built from scratch - water connections, tiling, grouting and full sanitary fixture installation.",
       tags: ["Tiling", "Full renovation"],
     },
     {
@@ -63,16 +55,16 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "plastering",
       title: "Plastering & Painting",
       description:
-        "Professional wall and ceiling preparation — skim coating, grinding and interior painting with clean, quality finishes.",
+        "Professional wall and ceiling preparation - skim coating, grinding and interior painting with clean, quality finishes.",
       tags: ["Smooth walls", "Quality finish"],
     },
     {
-      icon: "carpenter",
-      slug: "carpentry",
-      title: "Carpentry – Timmerman",
+      icon: "home_repair_service",
+      slug: "renovation",
+      title: "Home Renovation & Fit-Out",
       description:
-        "Structural carpentry and joinery in new builds and renovations — timber frames, drywall, flooring, doors and custom built-ins.",
-      tags: ["Construction carpentry", "Structural assembly"],
+        "Comprehensive home renovation and interior fit-out - drywall systems, partition walls, ceilings, flooring, doors and full turnkey interior projects.",
+      tags: ["Drywall", "Interior fit-out"],
     },
   ],
   nl: [
@@ -81,7 +73,7 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "drainage",
       title: "Riolering",
       description:
-        "Installatie, reparatie en modernisering van rioleringsinstallaties — standleidingen, leidingontwerp en dichtheidscontrole. Nieuwbouw en bestaande panden met het Geberit-systeem.",
+        "Installatie, reparatie en modernisering van rioleringsinstallaties - standleidingen, leidingontwerp en dichtheidscontrole. Nieuwbouw en bestaande panden met het Geberit-systeem.",
       tags: ["Nieuwbouw", "Renovaties"],
     },
     {
@@ -97,31 +89,23 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "underfloor-heating",
       title: "Vloerverwarming",
       description:
-        "Watergedragen vloerverwarmingssystemen voor nieuwbouw en renovaties — PEX-leidingen, verdelerinstallatie en inbedrijfstelling.",
+        "Watergedragen vloerverwarmingssystemen voor nieuwbouw en renovaties - PEX-leidingen, verdelerinstallatie en inbedrijfstelling.",
       tags: ["Comfort", "Energiebesparing"],
     },
     {
       icon: "heat_pump",
       slug: "heat-systems",
-      title: "Warmtepompen",
+      title: "Warmtepompen, Airco & WTW",
       description:
-        "Professionele selectie, installatie en onderhoud van moderne warmtepompen voor woningen en bedrijven.",
+        "Warmtepompen, airconditioning en WTW-ventilatie - professionele installatie en onderhoud voor maximaal comfort en energiebesparing.",
       tags: ["Milieuvriendelijk", "Energiezuinig"],
-    },
-    {
-      icon: "air",
-      slug: "heat-recovery",
-      title: "WTW-Ventilatie",
-      description:
-        "WTW-systemen voor een constante aanvoer van frisse lucht met terugwinning van warmte uit de afgevoerde lucht.",
-      tags: ["Frisse lucht", "Warmteterugwinning"],
     },
     {
       icon: "bathtub",
       slug: "bathrooms",
       title: "Complete Badkamerrenovaties",
       description:
-        "Complete badkamers van de grond af — wateraansluitingen, tegelwerk, voegen en volledige installatie van sanitair.",
+        "Complete badkamers van de grond af - wateraansluitingen, tegelwerk, voegen en volledige installatie van sanitair.",
       tags: ["Tegelwerk", "Complete renovatie"],
     },
     {
@@ -129,16 +113,16 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "plastering",
       title: "Stucwerk & Schilderwerk",
       description:
-        "Professionele wand- en plafondvoorbereiding — stuken, schuren en schilderwerk met nette, kwalitatieve afwerking.",
+        "Professionele wand- en plafondvoorbereiding - stuken, schuren en schilderwerk met nette, kwalitatieve afwerking.",
       tags: ["Gladde wanden", "Esthetische afwerking"],
     },
     {
-      icon: "carpenter",
-      slug: "carpentry",
-      title: "Timmerwerk – Timmerman",
+      icon: "home_repair_service",
+      slug: "renovation",
+      title: "Woningrenovatie & Afbouw",
       description:
-        "Constructie- en schrijnwerkerstimmerwerk in nieuwbouw en renovaties — houtconstructies, gipskarton, vloeren, deuren en maatwerk.",
-      tags: ["Bouwtimmerwerk", "Constructiemontage"],
+        "Complete woningrenovatie en interieurafbouw - gipskarton, scheidingswanden, plafonds, vloeren, deuren en volledige turnkey-projecten.",
+      tags: ["Gipskarton", "Interieurafbouw"],
     },
   ],
   pl: [
@@ -147,7 +131,7 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "drainage",
       title: "Kanalizacja",
       description:
-        "Montaż, naprawa i modernizacja instalacji kanalizacyjnych — piony, układanie rur, sprawdzanie szczelności. Nowe i stare budownictwo, system Geberit.",
+        "Montaż, naprawa i modernizacja instalacji kanalizacyjnych - piony, układanie rur, sprawdzanie szczelności. Nowe i stare budownictwo, system Geberit.",
       tags: ["Nowe instalacje", "Modernizacje"],
     },
     {
@@ -163,31 +147,23 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "underfloor-heating",
       title: "Ogrzewanie podłogowe",
       description:
-        "Wodne ogrzewanie podłogowe dla nowego budownictwa i remontów — układanie rur PEX, montaż rozdzielaczy, uruchomienie systemu.",
+        "Wodne ogrzewanie podłogowe dla nowego budownictwa i remontów - układanie rur PEX, montaż rozdzielaczy, uruchomienie systemu.",
       tags: ["Komfort", "Oszczędność"],
     },
     {
       icon: "heat_pump",
       slug: "heat-systems",
-      title: "Pompy ciepła",
+      title: "Pompy ciepła, Klimatyzacja & Rekuperacja",
       description:
-        "Profesjonalny dobór, montaż i serwis nowoczesnych pomp ciepła dla domów i firm.",
+        "Pompy ciepła, klimatyzacja i centrale wentylacyjne z rekuperacją - profesjonalny montaż i serwis dla maksymalnego komfortu i oszczędności.",
       tags: ["Ekologiczne", "Energooszczędne"],
-    },
-    {
-      icon: "air",
-      slug: "heat-recovery",
-      title: "Rekuperatory",
-      description:
-        "Montaż systemów rekuperacji zapewniających stały dopływ świeżego powietrza i odzysk ciepła.",
-      tags: ["Świeże powietrze", "Odzysk ciepła"],
     },
     {
       icon: "bathtub",
       slug: "bathrooms",
       title: "Kompleksowe łazienki",
       description:
-        "Kompleksowa realizacja łazienek od zera — przyłącza, płytki, fugi i pełen montaż białego wyposażenia.",
+        "Kompleksowa realizacja łazienek od zera - przyłącza, płytki, fugi i pełen montaż białego wyposażenia.",
       tags: ["Płytki", "Kompleksowa realizacja"],
     },
     {
@@ -195,16 +171,16 @@ export const services: Record<Lang, ServiceItem[]> = {
       slug: "plastering",
       title: "Szpachlowanie i malowanie",
       description:
-        "Profesjonalne przygotowanie ścian i sufitów — gładzie, szpachlowanie i malowanie wnętrz z estetycznym efektem.",
+        "Profesjonalne przygotowanie ścian i sufitów - gładzie, szpachlowanie i malowanie wnętrz z estetycznym efektem.",
       tags: ["Gładkie ściany", "Estetyczne wykończenie"],
     },
     {
-      icon: "carpenter",
-      slug: "carpentry",
-      title: "Timermanka – Stolarz budowlany",
+      icon: "home_repair_service",
+      slug: "renovation",
+      title: "Remonty i wykończenia",
       description:
-        "Prace stolarskie i montażowe w nowych inwestycjach i remontach — konstrukcje drewniane, g-k, podłogi, drzwi i zabudowy na wymiar.",
-      tags: ["Stolarka budowlana", "Montaż konstrukcji"],
+        "Kompleksowe remonty i wykończenia wnętrz - regipsy, ścianki działowe, sufity, podłogi, drzwi i pełna realizacja pod klucz.",
+      tags: ["Regipsy G-K", "Wykończenia wnętrz"],
     },
   ],
 };

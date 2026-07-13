@@ -50,6 +50,26 @@ const { title = t("meta.title"), description = t("meta.description") } = Astro.p
           var prefix = savedLang === DEFAULT ? "" : "/" + savedLang;
           var target = (prefix + subPath) || "/";
           window.location.replace(target);
+          return;
+        }
+
+        if (!savedLang) {
+          fetch("https://api.country.is/")
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              var ONE_YEAR   = 60 * 60 * 24 * 365;
+              var country    = (data.country || "").toUpperCase();
+              var targetLang = country === "PL" ? "pl" : country === "NL" ? "nl" : DEFAULT;
+              document.cookie = "lang=" + targetLang + ";path=/;max-age=" + ONE_YEAR;
+              if (targetLang !== currentLang) {
+                var prefix2 = targetLang === DEFAULT ? "" : "/" + targetLang;
+                window.location.replace((prefix2 + subPath) || "/");
+              }
+            })
+            .catch(function () {
+              var ONE_YEAR = 60 * 60 * 24 * 365;
+              document.cookie = "lang=" + DEFAULT + ";path=/;max-age=" + ONE_YEAR;
+            });
         }
       })();
     </script>

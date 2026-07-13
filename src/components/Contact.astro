@@ -8,12 +8,14 @@ const t = useTranslations(lang);
 const phones = [
   {
     label: t("contact.phone1.label"),
+    logo: "/images/logo/MiecioLG.png",
     display: SITE.phone1Display,
     href: `tel:${SITE.phone1Href}`,
     whatsapp: `https://wa.me/${SITE.phone1Whatsapp}`,
   },
   {
     label: t("contact.phone2.label"),
+    logo: "/images/logo/krystluv.png",
     display: SITE.phone2Display,
     href: `tel:${SITE.phone2Href}`,
     whatsapp: `https://wa.me/${SITE.phone2Whatsapp}`,
@@ -47,10 +49,8 @@ const phones = [
               {phone.label}
             </span>
 
-            <div class="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 shadow-lg shadow-amber-200">
-              <span class="material-symbols-outlined text-3xl text-slate-950" aria-hidden="true">
-                call
-              </span>
+            <div class="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-amber-200 bg-white shadow-lg shadow-amber-100">
+              <img src={phone.logo} alt={phone.label} class="h-full w-full object-contain p-2" loading="lazy" />
             </div>
 
             <p class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
