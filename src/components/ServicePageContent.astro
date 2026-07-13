@@ -5,6 +5,7 @@ import Footer from "./Footer.astro";
 import { useTranslations, getLangPath, defaultLang, type Lang } from "../i18n/utils";
 import { servicePages } from "../i18n/servicePages";
 import { SITE } from "../data/site";
+import "glightbox/dist/css/glightbox.min.css";
 
 interface Props {
   slug: string;
@@ -46,9 +47,24 @@ const SERVICE_IMAGES: Record<string, string[]> = {
     "/images/services/szpachlowanie_malowanie/szpachlowanie-1.jpg",
     "/images/services/szpachlowanie_malowanie/szpachlowanie-2.jpg",
   ],
+  renovation: [
+    "/images/services/renowacja_domow/r_5_11.jpg",
+    "/images/services/renowacja_domow/r_5_13.jpg",
+    "/images/services/renowacja_domow/r_5_3.jpg",
+    "/images/services/renowacja_domow/r_5_4.jpg",
+    "/images/services/renowacja_domow/r_5_5.jpg",
+    "/images/services/renowacja_domow/r_5_6.jpg",
+    "/images/services/renowacja_domow/r_5_7.jpg",
+    "/images/services/renowacja_domow/r_5_8.jpg",
+    "/images/services/renowacja_domow/r_5_9.jpg",
+  ],
 };
 
 const images = SERVICE_IMAGES[slug] ?? [];
+
+const THRESHOLD = 5;
+const hasMore = images.length > THRESHOLD;
+const extraCount = images.length - THRESHOLD;
 ---
 
 <Layout title={page ? `${page.title} – GLloodgieters` : t("meta.title")}>
@@ -88,7 +104,11 @@ const images = SERVICE_IMAGES[slug] ?? [];
         </section>
 
         <section class="bg-white py-10">
-          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div
+            id="gallery-container"
+            class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8"
+            data-images={JSON.stringify(images)}
+          >
 
             {images.length === 0 && (
               <div class="flex aspect-video max-h-80 items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50">
@@ -100,55 +120,62 @@ const images = SERVICE_IMAGES[slug] ?? [];
             )}
 
             {images.length === 1 && (
-              <div class="mx-auto max-w-lg overflow-hidden rounded-3xl">
-                <div class="aspect-4/3 overflow-hidden">
-                  <img
-                    src={images[0]}
-                    alt={page.title}
-                    class="h-full w-full object-cover"
-                    loading="eager"
-                  />
+              <button class="gallery-item block w-full overflow-hidden rounded-3xl" data-gallery-index="0" aria-label="Open photo">
+                <div class="aspect-4/3">
+                  <img src={images[0]} alt={page.title} class="h-full w-full object-cover" loading="eager" />
                 </div>
-              </div>
+              </button>
             )}
 
             {images.length === 2 && (
               <div class="grid grid-cols-2 gap-3">
                 {images.map((src, i) => (
-                  <div class="aspect-4/3 overflow-hidden rounded-2xl">
-                    <img
-                      src={src}
-                      alt={page.title}
-                      class="h-full w-full object-cover"
-                      loading={i === 0 ? "eager" : "lazy"}
-                    />
-                  </div>
+                  <button class="gallery-item aspect-4/3 overflow-hidden rounded-2xl" data-gallery-index={String(i)} aria-label="Open photo">
+                    <img src={src} alt={page.title} class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading={i === 0 ? "eager" : "lazy"} />
+                  </button>
                 ))}
               </div>
             )}
 
             {images.length >= 3 && (
               <div class="space-y-3">
-                <div class="aspect-4/3 overflow-hidden rounded-3xl">
-                  <img
-                    src={images[0]}
-                    alt={page.title}
-                    class="h-full w-full object-cover"
-                    loading="eager"
-                  />
-                </div>
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {images.slice(1).map((src) => (
-                    <div class="aspect-square overflow-hidden rounded-2xl">
-                      <img
-                        src={src}
-                        alt={page.title}
-                        class="h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
+
+                <div id="photos-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+
+                  {images.slice(0, hasMore ? THRESHOLD - 1 : images.length).map((src, i) => (
+                    <button class="gallery-item aspect-square overflow-hidden rounded-2xl" data-gallery-index={String(i)} aria-label="Open photo">
+                      <img src={src} alt={page.title} class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading={i === 0 ? "eager" : "lazy"} />
+                    </button>
                   ))}
+
+                  {hasMore && (
+                    <div class="relative aspect-square overflow-hidden rounded-2xl">
+                      <button class="gallery-item absolute inset-0" data-gallery-index={String(THRESHOLD - 1)} aria-label="Open photo">
+                        <img src={images[THRESHOLD - 1]} alt={page.title} class="h-full w-full object-cover" loading="lazy" />
+                      </button>
+                      <button
+                        id="more-tile-btn"
+                        class="absolute inset-0 flex flex-col items-center justify-center bg-black/65 backdrop-blur-[2px] transition-opacity duration-300 hover:bg-black/55"
+                        aria-label={`Show ${extraCount} more photos`}
+                      >
+                        <span class="text-4xl font-extrabold text-white">+{extraCount}</span>
+                        <span class="mt-1 text-xs font-semibold uppercase tracking-wider text-white/80">{t("projects.showMore")}</span>
+                      </button>
+                    </div>
+                  )}
+
                 </div>
+
+                {hasMore && (
+                  <div id="extra-photos" class="grid grid-cols-2 gap-3 sm:grid-cols-3" style="display:none;opacity:0;transition:opacity 0.4s ease;">
+                    {images.slice(THRESHOLD).map((src, i) => (
+                      <button class="gallery-item aspect-square overflow-hidden rounded-2xl" data-gallery-index={String(THRESHOLD + i)} aria-label="Open photo">
+                        <img src={src} alt={page.title} class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
               </div>
             )}
 
@@ -220,3 +247,63 @@ const images = SERVICE_IMAGES[slug] ?? [];
 
   <Footer />
 </Layout>
+
+<style>
+  .gallery-item {
+    cursor: zoom-in;
+    display: block;
+  }
+  .gallery-item:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+</style>
+
+<script>
+  import GLightbox from "glightbox";
+
+  const container = document.getElementById("gallery-container");
+  if (container) {
+    const images: string[] = JSON.parse(container.dataset.images || "[]");
+
+    if (images.length > 0) {
+      const lb = GLightbox({
+        elements: images.map((href) => ({ href, type: "image" as const })) as [],
+        touchNavigation: true,
+        loop: true,
+        zoomable: true,
+      });
+
+      container.querySelectorAll<HTMLElement>(".gallery-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          lb.openAt(Number(el.dataset.galleryIndex ?? 0));
+        });
+      });
+
+      const moreTileBtn = document.getElementById("more-tile-btn");
+      moreTileBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        moreTileBtn.style.opacity = "0";
+        setTimeout(() => moreTileBtn.remove(), 300);
+
+        const extra = document.getElementById("extra-photos") as HTMLElement | null;
+        if (extra) {
+          extra.style.display = "grid";
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              extra.style.opacity = "1";
+            });
+          });
+
+          extra.querySelectorAll<HTMLElement>(".gallery-item").forEach((el) => {
+            el.addEventListener("click", () => {
+              lb.openAt(Number(el.dataset.galleryIndex ?? 0));
+            });
+          });
+        }
+      });
+    }
+  }
+</script>

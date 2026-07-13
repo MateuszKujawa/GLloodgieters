@@ -344,7 +344,7 @@ export const servicePages: Record<Lang, ServicePage[]> = {
     {
       slug: "renovation",
       icon: "home_repair_service",
-      title: "Remonty i prace wykończeniowe",
+      title: "Renowacja domów",
       intro:
         "Oferujemy kompleksowe usługi remontowe i wykończeniowe - od systemów regipsowych i ścianek działowych, przez montaż podłóg i drzwi, aż po pełną renowację mieszkań i lokali komercyjnych pod klucz. Jako doświadczona ekipa budowlana pracujemy zgodnie z holenderskimi standardami i dostarczamy precyzyjne, trwałe rezultaty na każdym projekcie.",
       bullets: [

@@ -177,9 +177,9 @@ export const services: Record<Lang, ServiceItem[]> = {
     {
       icon: "home_repair_service",
       slug: "renovation",
-      title: "Remonty i wykończenia",
+      title: "Renowacja domów",
       description:
-        "Kompleksowe remonty i wykończenia wnętrz - regipsy, ścianki działowe, sufity, podłogi, drzwi i pełna realizacja pod klucz.",
+        "Kompleksowa renowacja domów i wykończenia wnętrz - regipsy, ścianki działowe, sufity, podłogi, drzwi i pełna realizacja pod klucz.",
       tags: ["Regipsy G-K", "Wykończenia wnętrz"],
     },
   ],
